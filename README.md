@@ -1,10 +1,10 @@
 # kdp-splitter
 
-Local-first CLI that splits KDP (Kindle Direct Publishing) royalties among co-authors from sales CSVs, with per-person reports and CSV export.
+Split KDP royalties among co-authors from sales CSVs — per-person reports and CSV export, all stored locally.
 
 Built and maintained by **Asdale Dynamics, LLC** (Indiana, formed October 2026) — beginner-friendly AI education, books, and practical tools for authors and small businesses. Companion tooling around *The Massive AI Manual* by Dylan Asdale (dylanasdale.github.io), where AI is explained "like a friend would": plain English, step by step, never condescending.
 
-No API keys, no cloud, no accounts, no network access. Everything is stored in local JSON files under `kdp_data/` that you can back up, edit, or delete at any time.
+This is a local-first tool. No API keys, no cloud, no accounts, no network access. Everything lives in plain JSON files under `kdp_data/` that you can back up, edit, or delete whenever you like. Your data stays yours.
 
 ## Install
 
@@ -12,7 +12,7 @@ No API keys, no cloud, no accounts, no network access. Everything is stored in l
 python -m pip install .
 ```
 
-Or run directly from the folder without installing:
+Or run straight from the folder without installing:
 
 ```bash
 python -m kdp_splitter.cli --help
@@ -22,11 +22,11 @@ python -m kdp_splitter.cli --help
 
 ### 1. Register a book and its co-author split
 
+Tell `kdp-split` who wrote the book and how to divide the royalties. Shares must add up to 100. Repeat `--author` for each co-author.
+
 ```bash
 kdp-split add-book --title "The Massive AI Manual" --author "Dylan Asdale:70" --author "Co-Author:30"
 ```
-
-Author shares must sum to 100. Repeat `--author` for as many co-authors as needed.
 
 ### 2. Import a KDP sales CSV
 
@@ -34,7 +34,7 @@ Author shares must sum to 100. Repeat `--author` for as many co-authors as neede
 kdp-split import-sales --file kdp_sales.csv --book "The Massive AI Manual"
 ```
 
-The CLI auto-detects title, units sold, royalty, and date columns (common KDP spellings, case-insensitive). Without `--book`, each row's title column must match a registered book.
+The CLI auto-detects the title, units sold, royalty, and date columns (common KDP spellings, case-insensitive). If you don't pass `--book`, each row's title column must match a registered book.
 
 ### 3. Per-person report
 
