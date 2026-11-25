@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kdp-splitter"
+version = "0.1.0"
+description = "Local-first CLI that splits KDP royalties among co-authors from sales CSVs."
+readme = "README.md"
+requires-python = ">=3.8"
+authors = [{ name = "Asdale Dynamics, LLC" }]
+license = { text = "MIT" }
+
+[project.scripts]
+kdp-split = "kdp_splitter.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["kdp_splitter*"]
